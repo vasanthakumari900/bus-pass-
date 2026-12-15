@@ -3,501 +3,291 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chennai Transit Pass - Bus & Train</title>
+  <meta name="theme-color" content="#101b35">
+  <meta name="description" content="A simpler way to apply for and track Chennai bus and train pass applications.">
+  <title>Chennai Transit — Your city, in motion</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Animated Background -->
-  <div class="animated-bg">
-    <div class="floating-shape shape1">🚌</div>
-    <div class="floating-shape shape2">🚆</div>
-    <div class="floating-shape shape3">🚌</div>
-    <div class="floating-shape shape4">🚆</div>
-    <div class="floating-shape shape5">🎫</div>
-    <div class="floating-shape shape6">🚌</div>
-  </div>
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)" aria-hidden="true"></div>
 
-  <!-- Particles -->
-  <div class="particles">
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-  </div>
-
-  <!-- Toast Notifications -->
-  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
-
-  <!-- Shared Navbar (shown on authenticated & tracking pages) -->
-  <nav id="mainNavbar" class="navbar navbar-3d hidden">
-    <div class="nav-brand" onclick="handleBrandClick()" role="button" tabindex="0">
-      <span>🚌</span><span>🚆</span>
-      <span>Chennai Transit</span>
+  <aside id="appSidebar" class="app-sidebar hidden" aria-label="Application navigation">
+    <div class="sidebar-top">
+      <a class="brand-lockup" href="#" onclick="handleBrandClick(); return false;" aria-label="Chennai Transit home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span class="brand-name">chennai<span>transit</span></span>
+      </a>
+      <button class="icon-button sidebar-collapse" type="button" onclick="toggleSidebar()" aria-label="Collapse navigation" title="Collapse navigation"><span aria-hidden="true">‹</span></button>
     </div>
-    <div class="nav-links" id="navLinks">
-      <button type="button" class="nav-link-btn auth-only-nav" data-page="bookingPage" onclick="navigateTo('bookingPage')">Book Pass</button>
-      <button type="button" class="nav-link-btn auth-only-nav" data-page="myPassesPage" onclick="navigateTo('myPassesPage')">My Passes</button>
-      <button type="button" class="nav-link-btn" data-page="trackPage" onclick="navigateTo('trackPage')">Track Pass</button>
+    <p class="sidebar-label">WORKSPACE</p>
+    <nav class="sidebar-nav" aria-label="Workspace">
+      <button type="button" class="sidebar-link" data-page="dashboardPage" onclick="navigateTo('dashboardPage')"><span class="nav-glyph" aria-hidden="true">⌂</span><span class="sidebar-link-text">Overview</span></button>
+      <button type="button" class="sidebar-link" data-page="bookingPage" onclick="navigateTo('bookingPage')"><span class="nav-glyph" aria-hidden="true">＋</span><span class="sidebar-link-text">Apply for a pass</span></button>
+      <button type="button" class="sidebar-link" data-page="myPassesPage" onclick="navigateTo('myPassesPage')"><span class="nav-glyph" aria-hidden="true">▤</span><span class="sidebar-link-text">My applications</span></button>
+      <button type="button" class="sidebar-link" data-page="trackPage" onclick="navigateTo('trackPage')"><span class="nav-glyph" aria-hidden="true">◎</span><span class="sidebar-link-text">Track application</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-demo-note"><span class="status-dot"></span><span class="sidebar-link-text">Browser demo<br><small>Data stays on this device</small></span></div>
+      <button type="button" class="sidebar-link sidebar-logout" onclick="logout()"><span class="nav-glyph" aria-hidden="true">↗</span><span class="sidebar-link-text">Sign out</span></button>
     </div>
-    <div class="nav-user">
-      <span id="userName" class="auth-only-nav">Welcome, User</span>
-      <button type="button" id="navBackBtn" onclick="goBack('bookingPage')" class="btn-back btn-3d-small hidden">← Back</button>
-      <button type="button" id="navLogoutBtn" onclick="logout()" class="btn-logout btn-3d-small auth-only-nav">Logout</button>
-      <button type="button" id="navLoginBtn" onclick="navigateTo('loginPage')" class="btn-logout btn-3d-small guest-only-nav hidden">Login</button>
-    </div>
-  </nav>
+  </aside>
 
-  <!-- Login Page -->
-  <div id="loginPage" class="page active">
-    <div class="auth-container">
-      <div class="auth-card card-3d">
-        <div class="card-shine"></div>
-        <div class="logo-section">
-          <div class="logo-icons">
-            <span class="logo-bus">🚌</span>
-            <span class="logo-train">🚆</span>
+  <div id="appContent" class="app-content">
+    <nav id="mainNavbar" class="navbar">
+      <div class="navbar-start">
+        <button id="sidebarToggle" class="icon-button menu-toggle hidden" type="button" onclick="toggleSidebar()" aria-label="Open navigation"><span aria-hidden="true">☰</span></button>
+        <a class="brand-lockup" href="#" onclick="handleBrandClick(); return false;" aria-label="Chennai Transit home">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span class="brand-name">chennai<span>transit</span></span>
+        </a>
+      </div>
+      <div class="nav-links guest-only-nav">
+        <a class="nav-anchor" href="#services" onclick="scrollToSection('services'); return false;">Services</a>
+        <a class="nav-anchor" href="#how-it-works" onclick="scrollToSection('how-it-works'); return false;">How it works</a>
+        <button type="button" class="button button-quiet" onclick="navigateTo('trackPage')">Track application</button>
+        <button type="button" class="button button-primary nav-cta" onclick="navigateTo('loginPage')">Sign in <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="nav-user auth-only-nav hidden">
+        <span class="nav-greeting" id="userName">Welcome</span>
+        <button type="button" id="navLogoutBtn" class="button button-quiet" onclick="logout()">Sign out</button>
+      </div>
+    </nav>
+
+    <main>
+      <section id="landingPage" class="page active" aria-label="Welcome to Chennai Transit">
+        <div class="landing-hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> A smoother way to get around Chennai</div>
+            <h1>Your daily commute,<br><span>all in one pass.</span></h1>
+            <p class="hero-description">Apply for bus and train passes, keep your application details close, and check your status whenever you need to.</p>
+            <div class="hero-actions">
+              <button type="button" class="button button-primary button-large" onclick="startApplication()">Apply for a pass <span aria-hidden="true">→</span></button>
+              <button type="button" class="button button-outline button-large" onclick="scrollToSection('services')">Explore services <span aria-hidden="true">↓</span></button>
+            </div>
+            <div class="hero-assurance"><span class="assurance-icon" aria-hidden="true">✓</span> A clear, browser-based demo — no payment is processed</div>
           </div>
-          <h1 class="logo-title">Chennai Transit Pass</h1>
-          <p class="logo-subtitle">Your Digital Travel Companion</p>
+          <div class="hero-visual" aria-label="Illustration of a city bus and a connected transit route" role="img">
+            <div class="visual-orbit orbit-one"></div>
+            <div class="visual-orbit orbit-two"></div>
+            <div class="route-label route-label-start"><span></span> CENTRAL</div>
+            <div class="route-label route-label-end"><span></span> YOUR STOP</div>
+            <svg class="city-illustration" viewBox="0 0 640 500" role="presentation" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="busPaint" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#35b8ef"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+                <linearGradient id="windowPaint" x1="0" x2="1"><stop stop-color="#bff4ff"/><stop offset="1" stop-color="#e6fbff"/></linearGradient>
+                <filter id="busShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#10234d" flood-opacity=".2"/></filter>
+              </defs>
+              <path d="M92 360c48-72 74-46 118-94 45-49 61-90 132-92 59-2 86 31 130 21 38-9 57-43 97-37" fill="none" stroke="#9de9f4" stroke-dasharray="4 11" stroke-linecap="round" stroke-width="4"/>
+              <circle cx="92" cy="360" r="10" fill="#fff" stroke="#06b6d4" stroke-width="5"/>
+              <circle cx="569" cy="158" r="10" fill="#fff" stroke="#06b6d4" stroke-width="5"/>
+              <path d="M45 405h548" stroke="#dbe6f5" stroke-linecap="round" stroke-width="3"/>
+              <path d="M79 402V290h53v112m19 0V235h80v167m18 0V310h65v92m152 0V254h72v148" fill="#dbe9f7"/>
+              <path d="M91 307h14m-14 17h14m-14 17h14m47-78h16m-16 20h16m-16 20h16m-16 20h16m-16 20h16m86-23h15m-15 18h15m-15 18h15m153-82h16m-16 19h16m-16 19h16m-16 19h16m-16 19h16m57-19h16m-16 19h16" stroke="#fff" stroke-linecap="round" stroke-width="5"/>
+              <g filter="url(#busShadow)" transform="translate(145 226)">
+                <path d="M12 85V41C12 21 27 7 47 7h262c21 0 38 16 38 37v111H12V85Z" fill="url(#busPaint)"/>
+                <path d="M42 25h75v46H30V42c0-10 4-17 12-17Zm91 0h76v46h-76V25Zm92 0h69c8 0 15 7 15 15v31h-84V25Z" fill="url(#windowPaint)"/>
+                <path d="M15 83h329v35H15z" fill="#fff" opacity=".14"/>
+                <path d="M20 85h324v23H20z" fill="#101b35" opacity=".08"/>
+                <rect x="29" y="95" width="70" height="8" rx="4" fill="#fff" opacity=".8"/>
+                <circle cx="80" cy="154" r="25" fill="#152744"/><circle cx="80" cy="154" r="11" fill="#d8e6f4"/>
+                <circle cx="284" cy="154" r="25" fill="#152744"/><circle cx="284" cy="154" r="11" fill="#d8e6f4"/>
+                <path d="M20 111h19" stroke="#f8c46b" stroke-linecap="round" stroke-width="8"/>
+                <path d="M324 111h15" stroke="#f8c46b" stroke-linecap="round" stroke-width="8"/>
+                <path d="M222 76v39" stroke="#dff8ff" stroke-width="2" opacity=".8"/>
+              </g>
+              <g transform="translate(490 65)">
+                <circle cx="36" cy="36" r="36" fill="#fff"/>
+                <path d="M26 52h21M29 47V31a8 8 0 0 1 16 0v16m-22 0h28l-4 6H27l-4-6Zm12-28v-5" fill="none" stroke="#2563eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+              </g>
+            </svg>
+            <div class="visual-caption"><span class="caption-icon" aria-hidden="true">↗</span><span><strong>One less thing to worry about</strong><small>Pass details, all together</small></span></div>
+          </div>
+          <div class="hero-bottom-note"><span>01</span> BUILT AROUND YOUR ROUTINE <span class="note-rule"></span> BUS + TRAIN</div>
         </div>
 
-        <div id="loginForm" class="auth-form">
-          <h2>Welcome Back</h2>
-          <form onsubmit="handleLogin(event)">
-            <div class="input-group input-3d">
-              <input type="email" id="loginEmail" required autocomplete="email" placeholder=" ">
-              <label for="loginEmail">Email Address</label>
-              <span class="input-icon">📧</span>
+        <section id="services" class="content-section services-section">
+          <div class="section-heading">
+            <div><p class="section-kicker">MADE FOR THE EVERYDAY</p><h2>Everything your commute needs.</h2></div>
+            <p>From choosing a pass to checking its progress, the essentials are easy to find.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card"><span class="feature-icon icon-blue" aria-hidden="true">↗</span><h3>Apply in a few steps</h3><p>Choose your transport, pass type, and route, then keep your application reference handy.</p><span class="feature-number">01</span></article>
+            <article class="feature-card"><span class="feature-icon icon-cyan" aria-hidden="true">◎</span><h3>Know where it stands</h3><p>Look up a saved application by its reference and see its current demo status.</p><span class="feature-number">02</span></article>
+            <article class="feature-card"><span class="feature-icon icon-violet" aria-hidden="true">▤</span><h3>Your details, in one place</h3><p>Revisit your application summaries in this browser whenever you need them.</p><span class="feature-number">03</span></article>
+          </div>
+        </section>
+
+        <section id="how-it-works" class="content-section steps-section">
+          <div class="section-heading section-heading-centered"><p class="section-kicker">THREE SIMPLE STEPS</p><h2>From route to reference.</h2><p>A guided application flow makes it easy to understand what comes next.</p></div>
+          <div class="steps-grid">
+            <article class="step-item"><span class="step-number">01</span><div><h3>Choose your pass</h3><p>Select bus or train and find the pass that fits your travel.</p></div></article>
+            <article class="step-item"><span class="step-number">02</span><div><h3>Share your details</h3><p>Enter passenger and route details to prepare your application summary.</p></div></article>
+            <article class="step-item"><span class="step-number">03</span><div><h3>Keep your reference</h3><p>Save the demo application and use its ID to find it again.</p></div></article>
+          </div>
+        </section>
+
+        <section class="content-section plans-section" id="pass-categories">
+          <div class="section-heading">
+            <div><p class="section-kicker">CHOOSE YOUR JOURNEY</p><h2>Passes for your kind of day.</h2></div>
+            <p>Demo plans and sample prices shown below reflect the options in this application.</p>
+          </div>
+          <div class="plans-grid">
+            <article class="plan-card"><div class="plan-topline"><span class="plan-mode"><span aria-hidden="true">▰</span> BUS</span><span class="plan-duration">30 DAYS</span></div><h3>Monthly</h3><p>For a familiar route and a regular routine.</p><div class="plan-price"><strong>₹270</strong><span>/ pass</span></div><button type="button" class="text-action" onclick="startApplication('bus')">Choose bus pass <span aria-hidden="true">→</span></button></article>
+            <article class="plan-card plan-card-featured"><div class="plan-topline"><span class="plan-mode"><span aria-hidden="true">▰</span> BUS</span><span class="plan-duration">30 DAYS</span></div><h3>Unlimited travel</h3><p>Room to move around Chennai throughout the month.</p><div class="plan-price"><strong>₹1,000</strong><span>/ pass</span></div><button type="button" class="text-action" onclick="startApplication('bus')">Choose bus pass <span aria-hidden="true">→</span></button></article>
+            <article class="plan-card"><div class="plan-topline"><span class="plan-mode plan-mode-cyan"><span aria-hidden="true">⌁</span> TRAIN</span><span class="plan-duration">30 DAYS</span></div><h3>Monthly</h3><p>A straightforward option for everyday rail journeys.</p><div class="plan-price"><strong>₹185</strong><span>/ pass</span></div><button type="button" class="text-action" onclick="startApplication('train')">Choose train pass <span aria-hidden="true">→</span></button></article>
+            <article class="plan-card"><div class="plan-topline"><span class="plan-mode plan-mode-cyan"><span aria-hidden="true">⌁</span> TRAIN</span><span class="plan-duration">90 DAYS</span></div><h3>Three months</h3><p>More time between renewals for the longer routine.</p><div class="plan-price"><strong>₹500</strong><span>/ pass</span></div><button type="button" class="text-action" onclick="startApplication('train')">Choose train pass <span aria-hidden="true">→</span></button></article>
+          </div>
+        </section>
+
+        <section class="content-section benefits-section">
+          <div class="benefits-copy"><p class="section-kicker">A LITTLE MORE CLARITY</p><h2>Good journeys start with knowing what to expect.</h2><p>Keep the application steps, status, and pass information together—without losing sight of what is a demo and what is not.</p><button type="button" class="button button-primary" onclick="startApplication()">Start an application <span aria-hidden="true">→</span></button></div>
+          <div class="benefits-list"><div><span class="benefit-check">✓</span><span><strong>Bus and train options</strong><small>Choose between the two available transport types.</small></span></div><div><span class="benefit-check">✓</span><span><strong>Clear application status</strong><small>Demo submissions remain visibly marked as pending.</small></span></div><div><span class="benefit-check">✓</span><span><strong>Local application history</strong><small>Your sample records stay in this browser.</small></span></div></div>
+        </section>
+
+        <section class="content-section stats-section" aria-label="Available demo options">
+          <div class="stat-item"><strong>02</strong><span>transport types</span></div><div class="stat-item"><strong>04</strong><span>sample plan options</span></div><div class="stat-item"><strong>30–90</strong><span>days of sample validity</span></div><div class="stat-item"><strong>₹185</strong><span>lowest sample fare</span></div>
+        </section>
+        <footer class="site-footer"><a class="brand-lockup" href="#" onclick="handleBrandClick(); return false;"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">chennai<span>transit</span></span></a><p>Built for a clearer commute. <span>Demo only — not an official transport service.</span></p><button type="button" class="footer-link" onclick="navigateTo('trackPage')">Track an application <span aria-hidden="true">→</span></button></footer>
+      </section>
+
+      <section id="loginPage" class="page auth-page" aria-label="Sign in or create an account">
+        <div class="auth-layout">
+          <div class="auth-story">
+            <a class="brand-lockup auth-brand" href="#" onclick="handleBrandClick(); return false;"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">chennai<span>transit</span></span></a>
+            <div class="auth-story-copy"><p class="section-kicker">THE CITY IS YOURS TO MOVE THROUGH</p><h1>Make room for<br>the <span>good parts</span><br>of your day.</h1><p>Get your travel details in order with a simpler bus and train pass application flow.</p></div>
+            <div class="auth-art" aria-hidden="true"><div class="auth-art-route"></div><div class="auth-art-stop stop-a"></div><div class="auth-art-stop stop-b"></div><div class="auth-art-bus">C</div><span class="auth-art-label">YOUR NEXT STOP</span></div>
+            <p class="auth-story-foot">A clear route. A little less admin.</p>
+          </div>
+          <div class="auth-panel-wrap">
+            <div class="auth-card">
+              <div class="auth-welcome"><span class="welcome-mark" aria-hidden="true">✦</span><span>WELCOME ABOARD</span></div>
+              <div id="loginForm" class="auth-form">
+                <h2>Good to see you.</h2><p class="auth-intro">Sign in to continue to your transit workspace.</p>
+                <form onsubmit="handleLogin(event)">
+                  <div class="form-field"><label for="loginEmail">Email address</label><input type="email" id="loginEmail" required autocomplete="email" placeholder="you@example.com"></div>
+                  <div class="form-field"><label for="loginPassword">Password</label><div class="password-field"><input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter your password"><button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)" aria-label="Show password" aria-pressed="false">Show</button></div></div>
+                  <button type="submit" id="loginSubmitBtn" class="button button-primary auth-submit"><span>Sign in</span><span aria-hidden="true">→</span></button>
+                </form>
+                <p class="auth-switch">New to Chennai Transit? <a href="#" onclick="showSignup(); return false;">Create an account</a></p>
+                <p class="auth-switch auth-track-link">Have an application ID? <a href="#track" onclick="navigateTo('trackPage'); return false;">Track it instead</a></p>
+              </div>
+              <div id="signupForm" class="auth-form hidden">
+                <h2>Let’s get moving.</h2><p class="auth-intro">Create your demo account to start an application.</p>
+                <form onsubmit="handleSignup(event)">
+                  <div class="form-field"><label for="signupName">Full name</label><input type="text" id="signupName" required minlength="2" maxlength="100" autocomplete="name" placeholder="Your name"></div>
+                  <div class="form-field"><label for="signupEmail">Email address</label><input type="email" id="signupEmail" required autocomplete="email" placeholder="you@example.com"></div>
+                  <div class="form-field"><label for="signupPhone">Phone number</label><input type="tel" id="signupPhone" required maxlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number"></div>
+                  <div class="form-field"><label for="signupPassword">Password</label><div class="password-field"><input type="password" id="signupPassword" required minlength="6" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{6,}" autocomplete="new-password" placeholder="At least 6 characters"><button type="button" class="password-toggle" onclick="togglePassword('signupPassword', this)" aria-label="Show password" aria-pressed="false">Show</button></div><small class="field-hint">Use at least 6 characters, including a letter and a number.</small></div>
+                  <button type="submit" id="signupSubmitBtn" class="button button-primary auth-submit"><span>Create account</span><span aria-hidden="true">→</span></button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="#" onclick="showLogin(); return false;">Sign in</a></p>
+              </div>
+              <p class="demo-disclaimer"><span aria-hidden="true">ⓘ</span> Demo experience. Account details are not sent to a server.</p>
             </div>
-            <div class="input-group input-3d">
-              <input type="password" id="loginPassword" required autocomplete="current-password" placeholder=" ">
-              <label for="loginPassword">Password</label>
-              <span class="input-icon">🔒</span>
-            </div>
-            <button type="submit" id="loginSubmitBtn" class="btn-submit btn-3d">
-              <span>Login</span>
-              <span class="btn-icon">→</span>
-            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboardPage" class="page app-page">
+        <div class="page-frame dashboard-frame">
+          <div class="page-title-row"><div><p class="section-kicker">YOUR TRANSIT SPACE</p><h1 id="dashboardGreeting">Welcome back</h1><p>Here’s the latest from your applications.</p></div><button type="button" class="button button-primary" onclick="navigateTo('bookingPage')"><span aria-hidden="true">＋</span> New application</button></div>
+          <div class="dashboard-demo-banner"><span class="demo-banner-icon" aria-hidden="true">i</span><p><strong>This is a browser demo.</strong> Application records are stored on this device only. No official pass or payment is issued.</p></div>
+          <div class="dashboard-stats">
+            <article class="dashboard-stat"><span class="stat-icon stat-icon-blue" aria-hidden="true">▤</span><span class="stat-label">Total applications</span><strong id="dashboardApplications">0</strong><small>Saved in this browser</small></article>
+            <article class="dashboard-stat"><span class="stat-icon stat-icon-cyan" aria-hidden="true">◷</span><span class="stat-label">Pending review</span><strong id="dashboardPending">0</strong><small>Demo status only</small></article>
+            <article class="dashboard-stat"><span class="stat-icon stat-icon-violet" aria-hidden="true">⌁</span><span class="stat-label">Ways to travel</span><strong>02</strong><small>Bus and train</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="dashboard-panel recent-panel"><div class="panel-heading"><div><p class="section-kicker">YOUR ACTIVITY</p><h2>Recent applications</h2></div><button type="button" class="text-action" onclick="navigateTo('myPassesPage')">View all <span aria-hidden="true">→</span></button></div><div id="dashboardApplicationList" class="dashboard-application-list"><div class="empty-state"><span class="empty-state-icon">▤</span><h3>Your next journey starts here.</h3><p>When you submit a demo application, its summary will appear here.</p><button type="button" class="button button-outline" onclick="navigateTo('bookingPage')">Apply for a pass</button></div></div></section>
+            <aside class="dashboard-panel quick-panel"><p class="section-kicker">QUICK ACTIONS</p><h2>Where to next?</h2><button type="button" class="quick-action" onclick="navigateTo('bookingPage')"><span class="quick-icon">＋</span><span><strong>Apply for a pass</strong><small>Start a new application</small></span><span class="quick-arrow">→</span></button><button type="button" class="quick-action" onclick="navigateTo('myPassesPage')"><span class="quick-icon quick-icon-cyan">▤</span><span><strong>My applications</strong><small>Review your saved summaries</small></span><span class="quick-arrow">→</span></button><button type="button" class="quick-action" onclick="navigateTo('trackPage')"><span class="quick-icon quick-icon-violet">◎</span><span><strong>Track a reference</strong><small>Look up an application ID</small></span><span class="quick-arrow">→</span></button><div class="profile-summary"><div class="profile-avatar" id="dashboardAvatar">U</div><div><span class="profile-label">SIGNED IN AS</span><strong id="dashboardProfileName">User</strong><small id="dashboardProfileEmail">—</small></div></div></aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="bookingPage" class="page app-page">
+        <div class="page-frame form-page-frame">
+          <div class="page-title-row"><div><p class="section-kicker">A BETTER WAY TO GET THERE</p><h1>Apply for a pass</h1><p>Share your details and choose your preferred travel plan.</p></div><div class="step-indicator"><span class="step-current">01</span><span class="step-line"></span><span>APPLICATION</span></div></div>
+          <div class="demo-inline-note"><span aria-hidden="true">ⓘ</span> You’re using a demo. This form creates a local sample application, not an official travel pass.</div>
+          <div class="transport-selector" role="group" aria-label="Choose a transport type">
+            <button type="button" class="transport-btn active" onclick="selectTransport('bus')" id="busBtn"><span class="transport-icon" aria-hidden="true">▰</span><span><strong>Bus pass</strong><small>For city bus journeys</small></span><span class="transport-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="transport-btn" onclick="selectTransport('train')" id="trainBtn"><span class="transport-icon transport-icon-train" aria-hidden="true">⌁</span><span><strong>Train pass</strong><small>For suburban rail journeys</small></span><span class="transport-check" aria-hidden="true">✓</span></button>
+          </div>
+          <form id="bookingForm" class="booking-form" onsubmit="proceedToPayment(event)">
+            <section class="form-section"><div class="form-section-heading"><span class="form-section-number">01</span><div><h2>Passenger details</h2><p>Enter the details for the person travelling.</p></div></div>
+              <div class="form-grid"><div class="form-field"><label for="passengerName">Full name</label><input type="text" id="passengerName" required minlength="2" maxlength="100" placeholder="As shown on ID"></div><div class="form-field"><label for="passengerAge">Age</label><input type="number" id="passengerAge" required min="1" max="120" placeholder="Age"></div><div class="form-field"><label for="passengerGender">Gender</label><select id="passengerGender" required><option value="" disabled selected>Select gender</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select></div></div>
+              <div class="form-grid two-col-grid"><div class="form-field"><label for="passengerAadhar">Aadhaar number</label><input type="text" id="passengerAadhar" required inputmode="numeric" placeholder="12-digit number" maxlength="14" oninput="formatAadhar(this)"><small class="field-hint">Only the last 4 digits are shown in your summary.</small></div><div class="form-field"><label for="passengerMobile">Mobile number</label><input type="tel" id="passengerMobile" required inputmode="numeric" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}"></div></div>
+            </section>
+            <section class="form-section"><div class="form-section-heading"><span class="form-section-number">02</span><div><h2>Choose a pass</h2><p>Select the option that suits your travel.</p></div></div>
+              <div class="pass-options" id="passOptions">
+                <button type="button" class="pass-option bus-option" data-type="monthly" data-price="270"><span class="pass-radio" aria-hidden="true"></span><span class="pass-info"><strong class="pass-name">Monthly pass</strong><span class="pass-desc">30 days validity</span></span><span class="pass-price">₹270</span></button>
+                <button type="button" class="pass-option bus-option" data-type="unlimited" data-price="1000"><span class="pass-radio" aria-hidden="true"></span><span class="pass-info"><strong class="pass-name">Unlimited travel</strong><span class="pass-desc">Travel anywhere in Chennai · 30 days</span></span><span class="pass-price">₹1,000</span></button>
+                <button type="button" class="pass-option train-option hidden" data-type="monthly" data-price="185"><span class="pass-radio" aria-hidden="true"></span><span class="pass-info"><strong class="pass-name">Monthly pass</strong><span class="pass-desc">30 days validity</span></span><span class="pass-price">₹185</span></button>
+                <button type="button" class="pass-option train-option hidden" data-type="3months" data-price="500"><span class="pass-radio" aria-hidden="true"></span><span class="pass-info"><strong class="pass-name">3 months pass</strong><span class="pass-desc">90 days validity</span></span><span class="pass-price">₹500</span></button>
+              </div>
+            </section>
+            <section class="form-section"><div class="form-section-heading"><span class="form-section-number">03</span><div><h2>Your route</h2><p>Choose your preferred boarding point and destination.</p></div></div>
+              <div class="form-grid two-col-grid"><div class="form-field"><label for="boardingPoint">Boarding point</label><select id="boardingPoint" required><option value="" disabled selected>Select boarding point</option><option value="Chennai Central">Chennai Central</option></select></div><div class="form-field"><label for="destination">Destination</label><select id="destination" required><option value="" disabled selected>Select destination</option><option value="Koyambedu">Koyambedu</option><option value="Anna Nagar">Anna Nagar</option><option value="Avadi">Avadi</option></select></div></div>
+            </section>
+            <div class="form-submit-row"><p><span aria-hidden="true">⌑</span> No payment is processed in this demo.</p><button type="submit" id="proceedPaymentBtn" class="button button-primary button-large"><span>Review application</span><span aria-hidden="true">→</span></button></div>
           </form>
-          <p class="auth-switch">Don't have an account? <a href="#" onclick="showSignup(); return false;">Sign Up</a></p>
-          <p class="auth-switch auth-track-link">Have an Application ID? <a href="#track" onclick="navigateTo('trackPage'); return false;">Track Application</a></p>
         </div>
+      </section>
 
-        <div id="signupForm" class="auth-form hidden">
-          <h2>Create Account</h2>
-          <form onsubmit="handleSignup(event)">
-            <div class="input-group input-3d">
-              <input type="text" id="signupName" required minlength="2" maxlength="100" autocomplete="name" placeholder=" ">
-              <label for="signupName">Full Name</label>
-              <span class="input-icon">👤</span>
-            </div>
-            <div class="input-group input-3d">
-              <input type="email" id="signupEmail" required autocomplete="email" placeholder=" ">
-              <label for="signupEmail">Email Address</label>
-              <span class="input-icon">📧</span>
-            </div>
-            <div class="input-group input-3d">
-              <input type="tel" id="signupPhone" required maxlength="10" pattern="[0-9]{10}" autocomplete="tel" placeholder=" ">
-              <label for="signupPhone">Phone Number (10 digits)</label>
-              <span class="input-icon">📱</span>
-            </div>
-            <div class="input-group input-3d">
-              <input type="password" id="signupPassword" required minlength="6" autocomplete="new-password" placeholder=" ">
-              <label for="signupPassword">Password</label>
-              <span class="input-icon">🔒</span>
-            </div>
-            <p class="field-hint">Min 6 characters with at least 1 letter and 1 number.</p>
-            <button type="submit" id="signupSubmitBtn" class="btn-submit btn-3d">
-              <span>Sign Up</span>
-              <span class="btn-icon">→</span>
-            </button>
-          </form>
-          <p class="auth-switch">Already have an account? <a href="#" onclick="showLogin(); return false;">Login</a></p>
+      <section id="paymentPage" class="page app-page">
+        <div class="page-frame checkout-frame">
+          <div class="page-title-row"><div><p class="section-kicker">APPLICATION REVIEW</p><h1>Review your details</h1><p>Check your information before submitting the demo application.</p></div><div class="step-indicator"><span>01</span><span class="step-line"></span><span class="step-current">02</span><span class="step-line"></span><span>REVIEW</span></div></div>
+          <div id="demoModeBanner" class="demo-banner"><strong>DEMO MODE — No payment gateway connected</strong><p>This is a sample checkout flow. No real payment will be taken and no official travel pass will be issued.</p></div>
+          <div class="checkout-grid">
+            <section class="checkout-card payment-summary"><div class="panel-heading"><div><p class="section-kicker">YOUR APPLICATION</p><h2>Summary</h2></div><span class="summary-badge">DEMO</span></div>
+              <div class="summary-details"><div class="summary-item"><span>Application ID</span><strong id="summaryAppId">-</strong></div><div class="summary-item"><span>Pass type</span><strong id="summaryPassType">-</strong></div><div class="summary-item"><span>Route</span><strong id="summaryRoute">-</strong></div><div class="summary-item"><span>Passenger</span><strong id="summaryPassenger">-</strong></div><div class="summary-item"><span>Mobile</span><strong id="summaryMobile">-</strong></div><div class="summary-item"><span>Aadhaar</span><strong id="summaryAadhar">-</strong></div><div class="summary-item summary-total"><span>Sample amount</span><strong id="summaryAmount">₹0</strong></div></div>
+            </section>
+            <section class="checkout-card payment-methods"><p class="section-kicker">NEXT STEP</p><h2>Submit your application</h2><p class="checkout-copy">The payment options below are shown for demonstration only. Selecting any option does not contact a payment provider.</p>
+              <div class="payment-options" role="group" aria-label="Demo payment methods"><button type="button" class="payment-option payment-3d" onclick="selectPayment('gpay', this)"><span class="payment-logo gpay" aria-hidden="true">G</span><span>Google Pay</span></button><button type="button" class="payment-option payment-3d" onclick="selectPayment('paytm', this)"><span class="payment-logo paytm" aria-hidden="true">P</span><span>Paytm</span></button><button type="button" class="payment-option payment-3d" onclick="selectPayment('phonepe', this)"><span class="payment-logo phonepe" aria-hidden="true">पे</span><span>PhonePe</span></button></div>
+              <div id="otpSection" class="otp-section hidden"><h3>Enter demo OTP</h3><p>OTP verification is disabled in this demo.</p><div class="otp-inputs"><input type="text" maxlength="1" class="otp-input" data-index="0" inputmode="numeric" aria-label="OTP digit 1"><input type="text" maxlength="1" class="otp-input" data-index="1" inputmode="numeric" aria-label="OTP digit 2"><input type="text" maxlength="1" class="otp-input" data-index="2" inputmode="numeric" aria-label="OTP digit 3"><input type="text" maxlength="1" class="otp-input" data-index="3" inputmode="numeric" aria-label="OTP digit 4"><input type="text" maxlength="1" class="otp-input" data-index="4" inputmode="numeric" aria-label="OTP digit 5"><input type="text" maxlength="1" class="otp-input" data-index="5" inputmode="numeric" aria-label="OTP digit 6"></div><button type="button" onclick="verifyOTP()" class="button button-primary">Continue</button><p class="resend-otp">Reset inputs? <a href="#" onclick="resendOTP(); return false;">Reset</a></p></div>
+              <div id="qrSection" class="qr-section"><div class="reference-mark" aria-hidden="true">✓</div><div><h3 id="qrSectionTitle">Ready to submit your application?</h3><p class="qr-instruction" id="qrInstruction">This sample application will be saved in this browser. No payment will be processed.</p></div><div class="qr-pass-info"><span id="qrPassType">Monthly Pass</span><strong id="qrAmount">₹0</strong></div><div id="qrCode" class="qr-code" aria-label="Demo application reference">DEMO</div><button type="button" id="confirmPaymentBtn" onclick="confirmPayment()" class="button button-primary button-large">Submit demo application <span aria-hidden="true">→</span></button></div>
+            </section>
+          </div>
+          <button type="button" class="text-action back-action" onclick="navigateTo('bookingPage')"><span aria-hidden="true">←</span> Back to application</button>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section id="ticketPage" class="page app-page">
+        <div class="page-frame ticket-frame">
+          <div class="ticket-result-heading"><span class="pending-mark" id="ticketStatusIcon" aria-hidden="true">◷</span><p class="section-kicker">DEMO APPLICATION RECEIVED</p><h1 id="ticketHeading">Application submitted</h1><p id="ticketSubheading" class="ticket-subheading">Your sample application is saved in this browser.</p></div>
+          <article class="ticket" id="ticket">
+            <header class="ticket-header"><div class="ticket-logo"><span class="brand-mark" id="ticketIcon" aria-hidden="true">C</span><span>Chennai Transit</span></div><div><span class="ticket-id-label">APPLICATION REFERENCE</span><strong class="ticket-id" id="ticketId">BP-2026-000000</strong></div></header>
+            <div class="ticket-status-strip"><span class="status-pill status-pending" id="ticketAppStatusBadge">Status: Pending</span><span class="status-pill status-pending" id="ticketPayStatusBadge">Payment: Pending</span></div>
+            <div class="ticket-body"><div class="ticket-row"><div class="ticket-field"><span class="field-label">Passenger</span><strong class="field-value" id="ticketName">-</strong></div><div class="ticket-field"><span class="field-label">Age / gender</span><strong class="field-value" id="ticketAgeGender">-</strong></div></div><div class="ticket-row"><div class="ticket-field"><span class="field-label">Aadhaar</span><strong class="field-value" id="ticketAadhar">-</strong></div><div class="ticket-field"><span class="field-label">Mobile</span><strong class="field-value" id="ticketMobile">-</strong></div></div><div class="ticket-row"><div class="ticket-field"><span class="field-label">Pass type</span><strong class="field-value" id="ticketPassType">-</strong></div><div class="ticket-field"><span class="field-label">Transport</span><strong class="field-value" id="ticketTransport">-</strong></div></div><div class="ticket-route"><div class="route-point"><span class="route-label">FROM</span><strong class="route-value" id="ticketFrom">-</strong></div><span class="route-arrow" aria-hidden="true">→</span><div class="route-point"><span class="route-label">TO</span><strong class="route-value" id="ticketTo">-</strong></div></div><div class="ticket-row"><div class="ticket-field"><span class="field-label">Valid from</span><strong class="field-value" id="ticketValidFrom">-</strong></div><div class="ticket-field"><span class="field-label">Valid until</span><strong class="field-value" id="ticketValidUntil">-</strong></div></div><div class="ticket-amount"><span id="ticketAmountLabel">Amount due · pending</span><strong id="ticketAmount">₹0</strong></div></div>
+            <div class="ticket-qr"><div class="mini-qr" id="ticketQR" aria-label="Sample reference marker">DEMO</div><p class="qr-ref-note">Reference only · not valid for travel</p></div><footer class="ticket-footer"><p id="ticketValidityNotice">DEMO ONLY — no official pass or payment confirmation.</p><p class="ticket-date">Created <span id="ticketDate">-</span></p></footer>
+          </article>
+          <div class="ticket-actions"><button type="button" onclick="downloadTicket()" class="button button-outline"><span aria-hidden="true">↓</span> Download summary</button><button type="button" onclick="navigateTo('myPassesPage')" class="button button-primary"><span aria-hidden="true">▤</span> My applications</button><button type="button" onclick="bookAnother()" class="button button-quiet">Apply again <span aria-hidden="true">→</span></button></div>
+        </div>
+      </section>
+
+      <section id="myPassesPage" class="page app-page">
+        <div class="page-frame">
+          <div class="page-title-row"><div><p class="section-kicker">YOUR HISTORY</p><h1>My applications</h1><p>Review the demo applications saved in this browser.</p></div><button type="button" onclick="navigateTo('bookingPage')" class="button button-primary"><span aria-hidden="true">＋</span> New application</button></div>
+          <div class="demo-inline-note"><span aria-hidden="true">ⓘ</span> These are sample records stored on this device—not active travel passes.</div>
+          <div class="section-toolbar"><span id="passesCount" class="results-count">0 applications</span><button type="button" onclick="loadMyPasses()" id="refreshPassesBtn" class="button button-outline"><span aria-hidden="true">↻</span> Refresh</button></div>
+          <div id="myPassesList" class="passes-grid"><div class="empty-state"><span class="empty-state-icon">▤</span><h3>No applications yet</h3><p>Your submitted demo application summaries will show up here.</p><button type="button" class="button button-primary" onclick="navigateTo('bookingPage')">Apply for a pass <span aria-hidden="true">→</span></button></div></div>
+        </div>
+      </section>
+
+      <section id="trackPage" class="page app-page">
+        <div class="page-frame track-frame">
+          <div class="page-title-row"><div><p class="section-kicker">A QUICK CHECK-IN</p><h1>Track an application</h1><p>Enter a reference ID from a demo application saved in this browser.</p></div><span class="track-illustration" aria-hidden="true">◎</span></div>
+          <div class="track-panel"><div class="track-panel-copy"><span class="track-panel-icon" aria-hidden="true">⌕</span><h2>Find your application</h2><p>Your reference begins with <strong>BP-2026-</strong>. Application data is local to this browser.</p></div><form id="trackForm" class="track-form-card" onsubmit="handleTrackApplication(event)"><div class="form-field"><label for="trackApplicationId">Application reference</label><input type="text" id="trackApplicationId" required placeholder="e.g. BP-2026-A1B2C3" style="text-transform:uppercase" autocomplete="off"></div><button type="submit" id="trackSubmitBtn" class="button button-primary button-large">Check status <span aria-hidden="true">→</span></button></form></div>
+          <div id="trackResultContainer" class="hidden"></div>
+          <div class="track-help"><span aria-hidden="true">i</span><p><strong>Looking for a real-time update?</strong><br>This static demo only displays sample records created in the same browser. No live transit service is connected.</p></div>
+        </div>
+      </section>
+    </main>
+    <footer id="appFooter" class="app-footer"><span>Chennai Transit <span class="footer-divider">·</span> Browser demo</span><span>No real payment or official travel pass is issued.</span></footer>
   </div>
-
-  <!-- Booking Page -->
-  <div id="bookingPage" class="page">
-    <div class="booking-container">
-      <div class="booking-header">
-        <h1>Book Your Pass</h1>
-        <p>Select your travel preferences</p>
-      </div>
-
-      <div class="transport-selector">
-        <button type="button" class="transport-btn transport-3d active" onclick="selectTransport('bus')" id="busBtn">
-          <span class="transport-icon">🚌</span>
-          <span>Bus Pass</span>
-        </button>
-        <button type="button" class="transport-btn transport-3d" onclick="selectTransport('train')" id="trainBtn">
-          <span class="transport-icon">🚆</span>
-          <span>Train Pass</span>
-        </button>
-      </div>
-
-      <form id="bookingForm" class="booking-form form-3d" onsubmit="proceedToPayment(event)">
-        <div class="form-section">
-          <h3>Passenger Details</h3>
-          <div class="form-grid">
-            <div class="input-group input-3d">
-              <input type="text" id="passengerName" required minlength="2" maxlength="100" placeholder=" ">
-              <label for="passengerName">Passenger Name</label>
-            </div>
-            <div class="input-group input-3d">
-              <input type="number" id="passengerAge" required min="1" max="120" placeholder=" ">
-              <label for="passengerAge">Age</label>
-            </div>
-            <div class="input-group select-group input-3d">
-              <select id="passengerGender" required>
-                <option value="" disabled selected>Select Gender</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-                <option value="other">Other</option>
-              </select>
-              <label for="passengerGender">Gender</label>
-            </div>
-          </div>
-          <div class="form-grid two-col-grid" style="margin-top: 20px;">
-            <div class="input-group input-3d">
-              <input type="text" id="passengerAadhar" required placeholder=" " maxlength="14" oninput="formatAadhar(this)">
-              <label for="passengerAadhar">Aadhar Number (12 digits)</label>
-              <span class="input-icon">🪪</span>
-            </div>
-            <div class="input-group input-3d">
-              <input type="tel" id="passengerMobile" required placeholder=" " maxlength="10" pattern="[0-9]{10}">
-              <label for="passengerMobile">Mobile Number</label>
-              <span class="input-icon">📱</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-section">
-          <h3>Pass Type</h3>
-          <div class="pass-options" id="passOptions">
-            <!-- Bus Pass Options -->
-            <div class="pass-option pass-3d bus-option" data-type="monthly" data-price="270">
-              <div class="pass-radio"></div>
-              <div class="pass-info">
-                <span class="pass-name">Monthly Pass</span>
-                <span class="pass-desc">30 days validity</span>
-              </div>
-              <span class="pass-price">₹270</span>
-            </div>
-            <div class="pass-option pass-3d bus-option" data-type="unlimited" data-price="1000">
-              <div class="pass-radio"></div>
-              <div class="pass-info">
-                <span class="pass-name">Unlimited Travel</span>
-                <span class="pass-desc">Travel anywhere in Chennai (30 days)</span>
-              </div>
-              <span class="pass-price">₹1000</span>
-            </div>
-            <!-- Train Pass Options (hidden by default) -->
-            <div class="pass-option pass-3d train-option hidden" data-type="monthly" data-price="185">
-              <div class="pass-radio"></div>
-              <div class="pass-info">
-                <span class="pass-name">Monthly Pass</span>
-                <span class="pass-desc">30 days validity</span>
-              </div>
-              <span class="pass-price">₹185</span>
-            </div>
-            <div class="pass-option pass-3d train-option hidden" data-type="3months" data-price="500">
-              <div class="pass-radio"></div>
-              <div class="pass-info">
-                <span class="pass-name">3 Months Pass</span>
-                <span class="pass-desc">90 days validity</span>
-              </div>
-              <span class="pass-price">₹500</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-section">
-          <h3>Route Details</h3>
-          <div class="form-grid two-col-grid">
-            <div class="input-group select-group input-3d">
-              <select id="boardingPoint" required>
-                <option value="" disabled selected>Select Boarding Point</option>
-                <option value="Chennai Central">Chennai Central</option>
-              </select>
-              <label for="boardingPoint">Boarding Point</label>
-            </div>
-            <div class="input-group select-group input-3d">
-              <select id="destination" required>
-                <option value="" disabled selected>Select Destination</option>
-                <option value="Koyambedu">Koyambedu</option>
-                <option value="Anna Nagar">Anna Nagar</option>
-                <option value="Avadi">Avadi</option>
-              </select>
-              <label for="destination">Destination</label>
-            </div>
-          </div>
-        </div>
-
-        <button type="submit" id="proceedPaymentBtn" class="btn-proceed btn-3d">
-          <span>Proceed to Payment</span>
-          <span class="btn-icon">→</span>
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Payment Page -->
-  <div id="paymentPage" class="page">
-    <div class="payment-container">
-      <div id="demoModeBanner" class="demo-banner">
-        <strong>DEMO MODE — Payment Gateway Not Configured</strong>
-        <p>Your pass application is saved in MongoDB with <b>Pending</b> status. This payment screen demonstrates the checkout flow only — no real OTP is sent, no money is transferred, and no official travel pass is activated.</p>
-      </div>
-
-      <div class="payment-summary summary-3d">
-        <h2>Payment Summary</h2>
-        <div class="summary-details">
-          <div class="summary-item">
-            <span>Application ID</span>
-            <span id="summaryAppId">-</span>
-          </div>
-          <div class="summary-item">
-            <span>Pass Type</span>
-            <span id="summaryPassType">-</span>
-          </div>
-          <div class="summary-item">
-            <span>Route</span>
-            <span id="summaryRoute">-</span>
-          </div>
-          <div class="summary-item">
-            <span>Passenger</span>
-            <span id="summaryPassenger">-</span>
-          </div>
-          <div class="summary-item">
-            <span>Mobile</span>
-            <span id="summaryMobile">-</span>
-          </div>
-          <div class="summary-item">
-            <span>Aadhar</span>
-            <span id="summaryAadhar">-</span>
-          </div>
-          <div class="summary-item total">
-            <span>Total Amount</span>
-            <span id="summaryAmount">₹0</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="payment-methods">
-        <h3>Select Payment Method <span id="paymentModeTag" class="mode-tag">DEMO MODE</span></h3>
-        <div class="payment-options">
-          <div class="payment-option payment-3d" onclick="selectPayment('gpay', this)">
-            <div class="payment-logo gpay">G Pay</div>
-            <span>Google Pay</span>
-          </div>
-          <div class="payment-option payment-3d" onclick="selectPayment('paytm', this)">
-            <div class="payment-logo paytm">Paytm</div>
-            <span>Paytm</span>
-          </div>
-          <div class="payment-option payment-3d" onclick="selectPayment('phonepe', this)">
-            <div class="payment-logo phonepe">PhonePe</div>
-            <span>PhonePe</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- OTP Section (Demo Flow) -->
-      <div id="otpSection" class="otp-section otp-3d hidden">
-        <h3>Enter Demo OTP</h3>
-        <p>Demo flow: enter any 6 digits to preview the application QR reference (no real SMS OTP is sent)</p>
-        <div class="otp-inputs">
-          <input type="text" maxlength="1" class="otp-input" data-index="0" inputmode="numeric">
-          <input type="text" maxlength="1" class="otp-input" data-index="1" inputmode="numeric">
-          <input type="text" maxlength="1" class="otp-input" data-index="2" inputmode="numeric">
-          <input type="text" maxlength="1" class="otp-input" data-index="3" inputmode="numeric">
-          <input type="text" maxlength="1" class="otp-input" data-index="4" inputmode="numeric">
-          <input type="text" maxlength="1" class="otp-input" data-index="5" inputmode="numeric">
-        </div>
-        <button type="button" onclick="verifyOTP()" class="btn-verify btn-3d">Continue to QR Preview</button>
-        <p class="resend-otp">Clear OTP inputs? <a href="#" onclick="resendOTP(); return false;">Reset</a></p>
-      </div>
-
-      <div id="qrSection" class="qr-section qr-3d hidden">
-        <h3 id="qrSectionTitle">Demo Payment Reference QR</h3>
-        <div class="qr-pass-info">
-          <div class="qr-pass-type" id="qrPassType">Monthly Pass</div>
-          <div class="qr-pass-amount" id="qrAmount">₹0</div>
-        </div>
-        <div class="qr-code" id="qrCode"></div>
-        <p class="qr-instruction" id="qrInstruction">DEMO MODE: This QR encodes your saved application reference only. No money will be charged.</p>
-        <button type="button" id="confirmPaymentBtn" onclick="confirmPayment()" class="btn-confirm btn-3d">Submit Demo Application</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Ticket / Application Summary Page -->
-  <div id="ticketPage" class="page">
-    <div class="ticket-container">
-      <div class="success-animation" id="ticketStatusBanner">
-        <div class="checkmark pending-icon" id="ticketStatusIcon">⏳</div>
-        <h2 id="ticketHeading">Application Submitted (DEMO MODE)</h2>
-        <p id="ticketSubheading" class="ticket-subheading">Payment is pending verification — not yet an active travel pass.</p>
-      </div>
-
-      <div class="ticket ticket-3d" id="ticket">
-        <div class="ticket-header">
-          <div class="ticket-logo">
-            <span id="ticketIcon">🚌</span>
-            <span>Chennai Transit Pass</span>
-          </div>
-          <div class="ticket-id" id="ticketId">BP-2026-000000</div>
-        </div>
-
-        <div class="ticket-status-strip">
-          <span class="status-pill" id="ticketAppStatusBadge">Status: Pending</span>
-          <span class="status-pill" id="ticketPayStatusBadge">Payment: Pending</span>
-        </div>
-
-        <div class="ticket-body">
-          <div class="ticket-row">
-            <div class="ticket-field">
-              <span class="field-label">Passenger Name</span>
-              <span class="field-value" id="ticketName">-</span>
-            </div>
-            <div class="ticket-field">
-              <span class="field-label">Age / Gender</span>
-              <span class="field-value" id="ticketAgeGender">-</span>
-            </div>
-          </div>
-
-          <div class="ticket-row">
-            <div class="ticket-field">
-              <span class="field-label">Aadhar Number</span>
-              <span class="field-value" id="ticketAadhar">-</span>
-            </div>
-            <div class="ticket-field">
-              <span class="field-label">Mobile Number</span>
-              <span class="field-value" id="ticketMobile">-</span>
-            </div>
-          </div>
-
-          <div class="ticket-row">
-            <div class="ticket-field">
-              <span class="field-label">Pass Type</span>
-              <span class="field-value" id="ticketPassType">-</span>
-            </div>
-            <div class="ticket-field">
-              <span class="field-label">Transport</span>
-              <span class="field-value" id="ticketTransport">-</span>
-            </div>
-          </div>
-
-          <div class="ticket-route">
-            <div class="route-point">
-              <span class="route-label">From</span>
-              <span class="route-value" id="ticketFrom">-</span>
-            </div>
-            <div class="route-arrow">→</div>
-            <div class="route-point">
-              <span class="route-label">To</span>
-              <span class="route-value" id="ticketTo">-</span>
-            </div>
-          </div>
-
-          <div class="ticket-row">
-            <div class="ticket-field">
-              <span class="field-label">Valid From</span>
-              <span class="field-value" id="ticketValidFrom">-</span>
-            </div>
-            <div class="ticket-field">
-              <span class="field-label">Valid Until</span>
-              <span class="field-value" id="ticketValidUntil">-</span>
-            </div>
-          </div>
-
-          <div class="ticket-amount">
-            <span id="ticketAmountLabel">Amount Due (Pending)</span>
-            <span id="ticketAmount">₹0</span>
-          </div>
-        </div>
-
-        <div class="ticket-qr">
-          <div class="mini-qr" id="ticketQR"></div>
-          <p class="qr-ref-note">Scan to verify application reference</p>
-        </div>
-
-        <div class="ticket-footer">
-          <p id="ticketValidityNotice">DEMO MODE / PENDING PAYMENT — Not valid for travel until verified</p>
-          <p class="ticket-date">Generated on: <span id="ticketDate">-</span></p>
-        </div>
-      </div>
-
-      <div class="ticket-actions">
-        <button type="button" onclick="downloadTicket()" class="btn-download btn-3d">
-          <span>📥</span> Download Summary
-        </button>
-        <button type="button" onclick="navigateTo('myPassesPage')" class="btn-another btn-3d">
-          <span>📋</span> My Passes
-        </button>
-        <button type="button" onclick="bookAnother()" class="btn-another btn-3d">
-          <span>🎫</span> Book Another
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- My Passes Page -->
-  <div id="myPassesPage" class="page">
-    <div class="booking-container">
-      <div class="booking-header">
-        <h1>My Passes</h1>
-        <p>Your transit pass applications &amp; booking history</p>
-      </div>
-
-      <div class="section-toolbar">
-        <button type="button" onclick="loadMyPasses()" id="refreshPassesBtn" class="btn-3d-small btn-secondary-pill">
-          <span>🔄</span> Refresh Passes
-        </button>
-        <button type="button" onclick="navigateTo('bookingPage')" class="btn-3d-small btn-primary-pill">
-          <span>➕</span> New Application
-        </button>
-      </div>
-
-      <div id="myPassesList" class="passes-grid"></div>
-    </div>
-  </div>
-
-  <!-- Application Tracking Page -->
-  <div id="trackPage" class="page">
-    <div class="booking-container">
-      <div class="booking-header">
-        <h1>Track Application</h1>
-        <p>Enter your Application ID to view real-time status</p>
-      </div>
-
-      <form id="trackForm" class="booking-form form-3d track-form-card" onsubmit="handleTrackApplication(event)">
-        <div class="track-input-row">
-          <div class="input-group input-3d" style="margin-bottom: 0; flex: 1;">
-            <input type="text" id="trackApplicationId" required placeholder=" " style="text-transform: uppercase;">
-            <label for="trackApplicationId">Application ID (e.g. BP-2026-A1B2C3)</label>
-            <span class="input-icon">🔍</span>
-          </div>
-          <button type="submit" id="trackSubmitBtn" class="btn-submit btn-3d track-btn">
-            <span>Track</span>
-            <span class="btn-icon">→</span>
-          </button>
-        </div>
-      </form>
-
-      <div id="trackResultContainer" class="hidden" style="margin-top: 30px;"></div>
-    </div>
-  </div>
-
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>
 </body>
